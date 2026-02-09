@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * =============================================
+ * SISTEMA DE CORES — BARBEARIA
+ * =============================================
+ * 
+ * COMO PERSONALIZAR AS CORES:
+ * Todas as cores usam formato HSL (matiz saturação% luminosidade%)
+ * Basta alterar os valores abaixo para mudar toda a paleta do site.
+ * 
+ * PALETA ATUAL: Preto + Dourado + Branco
+ * 
+ * Exemplos de paletas alternativas:
+ * - Azul escuro + Prata: --primary: 220 60% 50%; --accent: 0 0% 75%;
+ * - Verde militar + Bege: --primary: 120 30% 25%; --accent: 40 40% 70%;
+ * - Vermelho + Preto: --primary: 0 70% 45%; --accent: 0 0% 90%;
+ */
+
+@layer base {
+  :root {
+    /* Fundo principal escuro */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+
+    /* Cards e superfícies elevadas */
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Cor primária — DOURADO */
+    --primary: 43 74% 49%;
+    --primary-foreground: 0 0% 5%;
+
+    /* Cor secundária */
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    /* Muted / textos sutis */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent — dourado suave */
+    --accent: 43 74% 49%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 43 74% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Scroll suave global */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Animação de fade-in ao scroll */
+@layer utilities {
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
